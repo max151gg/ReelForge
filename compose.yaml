@@ -1,0 +1,15 @@
+services:
+  studio:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      REELFORGE_DATA_DIR: /studio/data
+    volumes:
+      - studio-data:/studio/data
+    stop_grace_period: 45s
+volumes:
+  studio-data:
